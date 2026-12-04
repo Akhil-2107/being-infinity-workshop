@@ -40,3 +40,22 @@ function randomUser(){
         console.log(err);
     })
 }
+function MyrandomUser(){
+    console.log("func is called");
+    fetch("/api/users/randomuser").then(function(res){
+        return res.json();
+    })
+    .then(function(data){
+        var userImage = document.querySelector(".card img");
+        var userName = document.querySelector(".card h3");
+        var userGender = document.querySelector(" .card p");
+        
+        userImage.src=data.RandomUser.image;
+        userName.innerHTML=data.RandomUser.name;
+        userGender.innerHTML=data.RandomUser.gender;
+   
+    })
+    .catch(function(err){
+        console.log(err);
+    })
+}
